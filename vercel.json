@@ -1,5 +1,16 @@
 {
   "version": 2,
-  "builds": [{ "src": "index.html", "use": "@vercel/static" }],
-  "routes": [{ "src": "/(.*)", "dest": "/index.html" }]
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "images/sns/*.jpg", "use": "@vercel/static" },
+    { "src": "images/program/*.jpg", "use": "@vercel/static" },
+    { "src": "images/program/*.png", "use": "@vercel/static" },
+    { "src": "images/profile/*.jpg", "use": "@vercel/static" },
+    { "src": "images/profile/*.png", "use": "@vercel/static" },
+    { "src": "images/profile/*.webp", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/images/(.*)", "dest": "/images/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }

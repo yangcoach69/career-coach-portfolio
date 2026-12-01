@@ -1,14 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : true;
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>양희성 | 커리어코치 포트폴리오</title>
     <meta
       name="description"
       content="커리어비타민 대표코치 양희성. 생성형 AI와 사람 중심 코칭을 결합한 진로·취업·전직 커리어코칭."
     />
-    <meta name="theme-color" content="#1a1a1d" />
+    <meta name="theme-color" content="#161618" />
 
     <!-- Pretendard -->
     <link
@@ -42,30 +50,221 @@
               ],
             },
             colors: {
-              background: '#161618',
-              foreground: '#f7f7f7',
-              card: '#202023',
-              muted: '#2a2a2e',
-              'muted-foreground': '#a1a1a1',
-              border: 'rgba(255,255,255,0.10)',
-              secondary: '#272729',
-              primary: '#d6a85a',
-              'primary-foreground': '#2a2113',
+              background: 'var(--c-background)',
+              foreground: 'var(--c-foreground)',
+              card: 'var(--c-card)',
+              muted: 'var(--c-muted)',
+              'muted-foreground': 'var(--c-muted-foreground)',
+              border: 'var(--c-border)',
+              secondary: 'var(--c-secondary)',
+              primary: 'var(--c-primary)',
+              'primary-foreground': 'var(--c-primary-foreground)',
             },
           },
         },
       };
     </script>
     <style>
+      :root {
+        --c-background: #f4efe6;
+        --c-foreground: #1c1812;
+        --c-card: #f4efe6;
+        --c-muted: #e4dac6;
+        --c-muted-foreground: #6d6458;
+        --c-border: rgba(48, 38, 24, 0.12);
+        --c-secondary: #e8dfd0;
+        --c-primary: #9a6b24;
+        --c-primary-foreground: #fff8ec;
+        --c-overlay: rgba(244, 239, 230, 0.35);
+        --c-ip-border: rgba(3, 105, 161, 0.28);
+        --c-ip-bg: rgba(14, 165, 233, 0.10);
+        --c-ip: #0369a1;
+      }
+      html.dark {
+        --c-background: #161618;
+        --c-foreground: #f7f7f7;
+        --c-card: #202023;
+        --c-muted: #2a2a2e;
+        --c-muted-foreground: #a1a1a1;
+        --c-border: rgba(255, 255, 255, 0.10);
+        --c-secondary: #272729;
+        --c-primary: #d6a85a;
+        --c-primary-foreground: #2a2113;
+        --c-overlay: rgba(22, 22, 24, 0.38);
+        --c-ip-border: rgba(56, 189, 248, 0.35);
+        --c-ip-bg: rgba(56, 189, 248, 0.10);
+        --c-ip: #7dd3fc;
+      }
       html {
         scroll-behavior: smooth;
       }
       body {
         font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR',
           system-ui, sans-serif;
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
       .scroll-mt {
         scroll-margin-top: 5rem;
+      }
+      .reveal-line {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.12em;
+      }
+      .reveal-line__inner {
+        display: block;
+        transform: translate3d(0, 110%, 0);
+        animation: hero-reveal 1.05s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+        animation-delay: calc(0.3s + (var(--i, 0) * 0.35s));
+      }
+      @keyframes hero-reveal {
+        from {
+          transform: translate3d(0, 110%, 0);
+        }
+        to {
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-line__inner {
+          animation: none;
+          transform: none;
+        }
+      }
+      .logo-yang {
+        display: inline-block;
+        transform-origin: center bottom;
+        will-change: transform;
+        animation: yang-drop 3s linear both;
+      }
+      @keyframes yang-drop {
+        0%,
+        11% {
+          transform: translate3d(0, -36px, 0) scale(1, 1);
+        }
+        24.3% {
+          transform: translate3d(0, -19px, 0) scale(0.781, 1.28);
+        }
+        29.5% {
+          transform: translate3d(0, -13px, 0) scale(0.643, 1.555);
+        }
+        38.5% {
+          transform: translate3d(0, 0, 0) scale(0.643, 1.555);
+        }
+        41% {
+          transform: translate3d(0, 0, 0) scale(1.408, 0.71);
+        }
+        41.8%,
+        45.3% {
+          transform: translate3d(0, 0, 0) scale(1.802, 0.555);
+        }
+        57.7% {
+          transform: translate3d(0, -15px, 0) scale(0.833, 1.2);
+        }
+        63.7% {
+          transform: translate3d(0, -22px, 0) scale(0.909, 1.1);
+        }
+        82%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1, 1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .logo-yang {
+          animation: none;
+        }
+      }
+      .sns-card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        border-radius: 1rem;
+        aspect-ratio: 1;
+        background: var(--c-card);
+      }
+      .sns-card img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+      .tone-media {
+        position: relative;
+      }
+      .tone-media img {
+        filter: grayscale(0.18) saturate(0.72) brightness(1.02) contrast(1.04);
+        transition: filter 0.45s ease, transform 0.45s ease;
+      }
+      html.dark .tone-media img {
+        filter: grayscale(0.48) saturate(0.42) brightness(0.74) contrast(1.08);
+      }
+      .tone-media::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(244, 239, 230, 0.08) 0%,
+          var(--c-overlay) 100%
+        );
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      html.dark .tone-media::after {
+        background: linear-gradient(
+          180deg,
+          rgba(22, 22, 24, 0.12) 0%,
+          rgba(22, 22, 24, 0.38) 100%
+        );
+      }
+      .tone-media:hover img {
+        filter: grayscale(0.04) saturate(0.92) brightness(1.04) contrast(1.02);
+        transform: scale(1.04);
+      }
+      html.dark .tone-media:hover img {
+        filter: grayscale(0.18) saturate(0.7) brightness(0.88) contrast(1.04);
+      }
+      .badge-ip {
+        border-color: var(--c-ip-border);
+        background: var(--c-ip-bg);
+        color: var(--c-ip);
+      }
+      .photo-caption {
+        background: linear-gradient(
+          to top,
+          var(--c-background) 0%,
+          color-mix(in srgb, var(--c-background) 92%, transparent) 46%,
+          color-mix(in srgb, var(--c-background) 42%, transparent) 74%,
+          transparent 100%
+        );
+      }
+      html.dark .photo-caption {
+        background: linear-gradient(
+          to top,
+          var(--c-background) 0%,
+          color-mix(in srgb, var(--c-background) 45%, transparent) 52%,
+          transparent 100%
+        );
+      }
+      .pdf-keep {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      @media print {
+        #site-header,
+        footer,
+        #class,
+        #sns,
+        #contact,
+        .hero-ctas {
+          display: none !important;
+        }
+        #top {
+          padding-top: 2rem !important;
+        }
+        .reveal-line__inner {
+          animation: none !important;
+          transform: none !important;
+        }
       }
     </style>
   </head>
@@ -73,7 +272,7 @@
     <!-- HEADER -->
     <header
       id="site-header"
-      class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300"
+      class="fixed inset-x-0 top-0 z-50 overflow-visible border-b border-transparent transition-colors duration-300"
     >
       <div
         class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5"
@@ -82,17 +281,48 @@
           href="#top"
           class="text-base font-bold tracking-tight"
         >
-          <span class="text-primary">YANG</span><span class="text-foreground">COACH</span>
+          <span class="logo-yang text-primary">YANG</span><span class="text-foreground">COACH</span>
         </a>
 
+        <div class="flex items-center gap-1">
         <nav class="hidden items-center gap-1 md:flex">
           <a href="#about" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">소개</a>
-          <a href="#tools" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">개발·도구</a>
-          <a href="#career" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">약력</a>
+          <a href="#career" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">커리어</a>
           <a href="#lectures" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">주요 출강 실적</a>
-          <a href="#contact" class="ml-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">출강 문의</a>
+          <a href="#tools" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">개발도구</a>
+          <a href="#class" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">클래스</a>
+          <a href="#sns" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">SNS</a>
+          <a href="https://blog.naver.com/yangcoach5777" target="_blank" rel="noopener noreferrer" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">블로그</a>
+          <a href="#contact" class="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">출강 문의</a>
         </nav>
 
+        <div class="ml-1 flex items-center gap-1.5 border-l border-border pl-3 md:ml-2">
+        <button
+          id="png-save"
+          type="button"
+          class="inline-flex h-9 items-center rounded-full border border-border bg-secondary px-3 text-xs font-semibold tracking-wide text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          aria-label="프로필 PNG 저장"
+        >
+          PNG
+        </button>
+        <button
+          id="pdf-save"
+          type="button"
+          class="inline-flex h-9 items-center rounded-full border border-border bg-secondary px-3 text-xs font-semibold tracking-wide text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          aria-label="프로필 PDF 저장"
+        >
+          PDF
+        </button>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          aria-label="라이트 모드로 전환"
+        >
+          <svg id="icon-sun" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        </div>
         <button
           id="menu-toggle"
           type="button"
@@ -103,18 +333,23 @@
           <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
+        </div>
       </div>
 
       <nav id="mobile-nav" class="hidden border-t border-border bg-background/95 px-5 py-3 backdrop-blur-md md:hidden">
         <a href="#about" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">소개</a>
-        <a href="#tools" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">강점·도구</a>
-        <a href="#career" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">약력</a>
+        <a href="#career" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">커리어</a>
         <a href="#lectures" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">주요 출강 실적</a>
-        <a href="#contact" class="mobile-link mt-2 block rounded-lg bg-primary px-3 py-3 text-center text-sm font-semibold text-primary-foreground">출강 문의</a>
+        <a href="#tools" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">개발도구</a>
+        <a href="#class" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">클래스</a>
+        <a href="#sns" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">SNS</a>
+        <a href="https://blog.naver.com/yangcoach5777" target="_blank" rel="noopener noreferrer" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">블로그</a>
+        <a href="#contact" class="mobile-link block rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">출강 문의</a>
       </nav>
     </header>
 
     <main>
+      <div id="pdf-profile">
       <!-- HERO -->
       <section id="top" class="relative overflow-hidden px-5 pb-20 pt-28 md:pb-28 md:pt-36">
         <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl"></div>
@@ -127,16 +362,25 @@
               커리어비타민 대표코치
             </span>
 
-            <h1 class="mt-6 text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
-              <span class="block whitespace-nowrap text-foreground">Lululala, 코칭이 즐겁다!</span>
-              <span class="block text-primary">대한민국 No.1 커리어코치</span>
+            <h1 class="mt-6 text-4xl font-bold leading-[1.15] tracking-tight md:text-6xl">
+              <span class="reveal-line" style="--i: 0">
+                <span class="reveal-line__inner whitespace-nowrap text-foreground">코칭이 즐겁다!</span>
+              </span>
+              <span class="reveal-line" style="--i: 1">
+                <span class="reveal-line__inner whitespace-nowrap text-3xl text-primary md:text-5xl">대한민국 No.1 커리어 AI 코치</span>
+              </span>
             </h1>
 
-            <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-              반갑습니다, 커리어코치 양희성입니다. 생성형 AI와 사람 중심의 코칭을 결합해 진로 탐색부터 취업·전직까지, 당신의 다음 챕터를 함께 설계합니다.
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              <span class="reveal-line" style="--i: 2">
+                <span class="reveal-line__inner">생성형 AI와 사람 중심의 코칭을 결합해 진로 탐색부터 취업·전직</span>
+              </span>
+              <span class="reveal-line" style="--i: 3">
+                <span class="reveal-line__inner">그리고 AI 역량개발까지, 당신의 다음 챕터를 함께 설계합니다.</span>
+              </span>
             </p>
 
-            <div class="mt-8 flex flex-wrap items-center gap-3">
+            <div class="hero-ctas mt-8 flex flex-wrap items-center gap-3">
               <a href="#contact" class="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">출강 문의하기</a>
               <a href="#about" class="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">
                 더 알아보기
@@ -145,7 +389,7 @@
             </div>
 
             <dl class="mt-12 grid max-w-md grid-cols-3 gap-6">
-              <div><dt class="text-3xl font-bold text-primary">15Y+</dt><dd class="mt-1 text-xs text-muted-foreground">커리어 코칭</dd></div>
+              <div><dt class="text-3xl font-bold text-primary">20Y+</dt><dd class="mt-1 text-xs text-muted-foreground">커리어코칭 경력</dd></div>
               <div><dt class="text-3xl font-bold text-primary">4</dt><dd class="mt-1 text-xs text-muted-foreground">종 커리어 도구 개발</dd></div>
               <div><dt class="text-3xl font-bold text-primary">300+</dt><dd class="mt-1 text-xs text-muted-foreground">기관·기업 출강</dd></div>
             </dl>
@@ -153,16 +397,28 @@
 
           <div class="relative mx-auto w-full max-w-sm">
             <div class="absolute inset-0 -rotate-3 rounded-3xl border border-primary/20"></div>
-            <div class="relative overflow-hidden rounded-3xl border border-border bg-card">
+            <div class="pdf-keep relative overflow-hidden rounded-3xl border border-border bg-card">
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/STS_2024_11_22__0674-7VHQqwCmQWcfuNM0U9zen0ENvZXyg8.jpg"
+                id="hero-photo"
+                src="/images/profile/01-portrait.jpg"
                 alt="커리어코치 양희성 프로필 사진"
-                class="aspect-[3/4] w-full object-cover"
-                crossorigin="anonymous"
+                class="aspect-[3/4] w-full object-cover object-top"
               />
-              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background via-background/40 to-transparent p-5">
-                <p class="text-lg font-bold">양희성</p>
-                <p class="text-sm text-primary">Career Coach · KAC</p>
+              <script>
+                (function () {
+                  var HERO_PHOTOS = [
+                    '/images/profile/01-portrait.jpg',
+                    '/images/profile/04-stripe.jpg',
+                  ];
+                  var photo = document.getElementById('hero-photo');
+                  if (photo && HERO_PHOTOS.length) {
+                    photo.src = HERO_PHOTOS[Math.floor(Math.random() * HERO_PHOTOS.length)];
+                  }
+                })();
+              </script>
+              <div class="photo-caption absolute bottom-0 left-0 right-0 px-5 pb-5 pt-16">
+                <p class="text-lg font-bold text-foreground">양희성</p>
+                <p class="text-sm font-medium text-primary">Career Coach · KAC</p>
               </div>
             </div>
           </div>
@@ -174,27 +430,27 @@
         <div class="mx-auto max-w-6xl">
           <div class="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <div>
-              <p class="text-sm font-semibold uppercase tracking-widest text-primary">About</p>
+              <p class="text-sm font-semibold tracking-widest text-primary">I'm ...</p>
               <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">사람과 AI를 잇는<br />커리어 파트너</h2>
             </div>
             <div class="space-y-5 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-              <p>저는 SW 엔지니어로 커리어를 시작해 삼성 청년SW아카데미(SSAFY), 숭실대·숙명여대·단국대 등 대학 현장에서 수많은 취업과 전직을 지원해 왔습니다.</p>
-              <p>지금은 커리어비타민 대표코치이자 이음길 전직지원 전문 강사로서, AI 리터러시와 사람 중심의 코칭을 결합한 새로운 커리어 솔루션을 만들어가고 있습니다. 직업상담사 1급, 한국코치협회 인증코치(KAC), MBTI·Strong·NLP 등 다수의 전문 자격을 기반으로 신뢰할 수 있는 코칭을 제공합니다.</p>
+              <p>대기업과 언론사 SW 엔지니어로 입직해 숙명여대·단국대·숭실대 등 대학과 삼성 청년SW아카데미(SSAFY) 등 수많은 취업과 전직 현장에서 20년 이상 경력을 쌓아 왔습니다.</p>
+              <p>지금은 커리어 AI 전문 강사이자 웹앱 개발자로서, AI 리터러시와 사람 중심의 코칭을 결합한 새로운 커리어 AI 솔루션을 만들어가고 있습니다.</p>
             </div>
           </div>
 
           <div class="mt-14 grid gap-5 sm:grid-cols-3">
-            <div class="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/40">
+            <div class="pdf-keep rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
               <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></div>
               <h3 class="mt-5 text-xl font-bold">Fun</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted-foreground">편안한 분위기 속에서 자연스럽게 마음을 여는 코칭을 지향합니다.</p>
             </div>
-            <div class="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/40">
+            <div class="pdf-keep rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
               <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
               <h3 class="mt-5 text-xl font-bold">Passionate</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted-foreground">한 사람 한 사람의 가능성을 끝까지 믿고 함께 끝까지 달립니다.</p>
             </div>
-            <div class="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/40">
+            <div class="pdf-keep rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
               <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
               <h3 class="mt-5 text-xl font-bold">Innovative</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted-foreground">AI와 도구를 활용해 누구도 생각 못한 진로의 길을 함께 찾습니다.</p>
@@ -203,101 +459,55 @@
         </div>
       </section>
 
-      <!-- TOOLS -->
-      <section id="tools" class="scroll-mt border-y border-border bg-card/40 px-5 py-20 md:py-28">
-        <div class="mx-auto max-w-6xl">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">Career Tools</p>
-          <h2 class="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">직접 개발한 커리어 코칭 도구</h2>
-          <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">이론에 머물지 않고, 현장에서 바로 쓰이는 도구를 직접 만들어 코칭의 효과를 높입니다.</p>
-
-          <div class="mt-12 grid gap-5 sm:grid-cols-2">
-            <article class="group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
-              <div class="flex items-center justify-between">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
-                <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">온라인 도구</span>
-              </div>
-              <p class="mt-6 font-mono text-sm text-primary">2025</p>
-              <h3 class="mt-1 text-lg font-bold">커리어 AI 대시보드 올인원 (CADA)</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Powered by Google Gemini Developer API </p>
-              <a href="https://ai.career-vitamin.com" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary transition-opacity hover:opacity-80">
-                ai.career-vitamin.com
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-              </a>
-            </article>
-            <article class="group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
-              <div class="flex items-center justify-between">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
-                <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">카드 도구</span>
-              </div>
-              <p class="mt-6 font-mono text-sm text-primary">2025</p>
-              <h3 class="mt-1 text-lg font-bold">다섯손가락 · BIG 5 성격캐릭터 카드</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Big 5 성격 모델을 캐릭터 카드로 풀어내 자기 이해를 쉽고 직관적으로 돕는 도구입니다.</p>
-              <a href="https://yangcoach.liveklass.com/classes/268697" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary transition-opacity hover:opacity-80">
-                yangcoach.liveklass.com
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-              </a>
-            </article>
-            <article class="group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
-              <div class="flex items-center justify-between">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div>
-                <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">카드 도구</span>
-              </div>
-              <p class="mt-6 font-mono text-sm text-primary">2021</p>
-              <h3 class="mt-1 text-lg font-bold">커리어스타일 카드 (학토재 刊)</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">자신의 일하는 방식과 가치를 발견하도록 설계된 카드형 커리어 코칭 도구입니다.</p>
-            </article>
-            <article class="group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
-              <div class="flex items-center justify-between">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
-                <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">온라인 도구</span>
-              </div>
-              <p class="mt-6 font-mono text-sm text-primary">2023</p>
-              <h3 class="mt-1 text-lg font-bold">커리어넥스트 (Career Next)</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">온라인에서 진로 탐색과 리포트 작성 자동화를 지원하는 디지털 커리어 도구입니다.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <!-- CAREER -->
-      <section id="career" class="scroll-mt px-5 py-20 md:py-28">
+      <section id="career" class="scroll-mt border-y border-border bg-card/40 px-5 py-20 md:py-28">
         <div class="mx-auto max-w-6xl">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary">Career</p>
-          <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">약력 &amp; 전문 자격</h2>
+          <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">커리어</h2>
 
-          <div class="mt-12 grid gap-12 md:grid-cols-2">
+          <div class="mt-12 grid gap-12 md:grid-cols-3">
             <div>
               <h3 class="mb-6 inline-flex items-center gap-2 text-lg font-bold"><span class="rounded-md bg-primary/15 px-2.5 py-1 text-sm text-primary">현재</span></h3>
               <ul class="relative space-y-6 border-l border-border pl-6">
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">커리어비타민</p><p class="mt-0.5 text-sm text-muted-foreground">대표코치</p></li>
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">이음길</p><p class="mt-0.5 text-sm text-muted-foreground">전직지원 전문 강사 (AI 리터러시)</p></li>
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">KG 내일코칭 · 코칭패스</p><p class="mt-0.5 text-sm text-muted-foreground">취업·진학 코치</p></li>
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">스탭스(STAFFS)</p><p class="mt-0.5 text-sm text-muted-foreground">수석 컨설턴트 · 취업강사</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">커리어비타민</p><p class="mt-0.5 text-sm text-muted-foreground">대표코치 (2023~)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">이음길</p><p class="mt-0.5 text-sm text-muted-foreground">AI 리터러시 전문강사 (2025~)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">스탭스(STAFFS)</p><p class="mt-0.5 text-sm text-muted-foreground">수석 컨설턴트 · 대학 AI 전문강사 (2020~)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">KG 내일코칭 · 코칭패스</p><p class="mt-0.5 text-sm text-muted-foreground">취업·진학 코치 (2018~)</p></li>
               </ul>
             </div>
             <div>
               <h3 class="mb-6 inline-flex items-center gap-2 text-lg font-bold"><span class="rounded-md bg-primary/15 px-2.5 py-1 text-sm text-primary">경력</span></h3>
               <ul class="relative space-y-6 border-l border-border pl-6">
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">삼성 청년SW아카데미 (SSAFY)</p><p class="mt-0.5 text-sm text-muted-foreground">취업컨설턴트 (차장)</p></li>
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">숭실대 대학일자리플러스센터</p><p class="mt-0.5 text-sm text-muted-foreground">PM컨설턴트</p></li>
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">숙명여대 · 단국대 · 한세대</p><p class="mt-0.5 text-sm text-muted-foreground">취업지원관 · 강의교수</p></li>
-                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">제일합섬 · 매일경제신문사</p><p class="mt-0.5 text-sm text-muted-foreground">SW 엔지니어</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">인지어스 · JM커리어</p><p class="mt-0.5 text-sm text-muted-foreground">AI 리터러시 전문강사 (2022~2025)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">고용부 중장년 경력설계 카운슬링</p><p class="mt-0.5 text-sm text-muted-foreground">컨설턴트 (2023)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">소상공인시장진흥공단</p><p class="mt-0.5 text-sm text-muted-foreground">직무직능 컨설턴트 (2023)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">숭실대 대학일자리플러스센터</p><p class="mt-0.5 text-sm text-muted-foreground">PM컨설턴트 (2022~2023)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">삼성 청년SW아카데미 (SSAFY)</p><p class="mt-0.5 text-sm text-muted-foreground">취업컨설턴트·차장 (2018~2019)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">숙명여대 · 단국대 · 한세대 · 덕성여대 · 신한대</p><p class="mt-0.5 text-sm text-muted-foreground">취업지원관 · 강의교수 (2010~2018)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">제일합섬 · 매일경제신문사</p><p class="mt-0.5 text-sm text-muted-foreground">SW 엔지니어 (1996~2002)</p></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="mb-6 inline-flex items-center gap-2 text-lg font-bold"><span class="rounded-md bg-primary/15 px-2.5 py-1 text-sm text-primary">학력</span></h3>
+              <ul class="relative space-y-6 border-l border-border pl-6">
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">아주대학교 경영대학원</p><p class="mt-0.5 text-sm text-muted-foreground">MBA (e-biz 전략경영, 2002~2004)</p></li>
+                <li class="relative"><span class="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-background"></span><p class="font-semibold leading-snug">경기대학교</p><p class="mt-0.5 text-sm text-muted-foreground">영어영문학과 (1989~1996)</p></li>
               </ul>
             </div>
           </div>
 
           <div class="mt-16">
-            <h3 class="text-lg font-bold">자격 &amp; 학위</h3>
+            <h3 class="text-lg font-bold">자격</h3>
             <ul class="mt-5 flex flex-wrap gap-2.5">
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">직업상담사 1급</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">청소년지도사 2급</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">한국코치협회 인증코치(KAC)</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">MBTI · Strong · Prediger 공인강사</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">국제공인 NLP 프랙티셔너</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">Birkman 디브리퍼</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">Microsoft 공인개발자(MCSD)</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">경영학석사(MBA, e-Biz 전략경영)</li>
-              <li class="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">영어영문학 학사</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">직업상담사 1급</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">NCS 확인강사</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">청소년지도사 2급</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">한국코치협회 인증코치(KAC)</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">한국AI서비스학회 정회원</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">MBTI · Strong · Prediger 공인강사</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">국제공인 NLP 프랙티셔너</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">Birkman 디브리퍼</li>
+              <li class="rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground/80">국제공인 Microsoft 공인개발자(MCSD)</li>
             </ul>
           </div>
         </div>
@@ -311,7 +521,7 @@
           <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">대기업·공공기관·대학 등 다양한 현장에서 커리어와 AI 리터러시 강의를 진행해 왔습니다.</p>
 
           <div class="mt-12 grid gap-5 md:grid-cols-3">
-            <div class="rounded-2xl border border-border bg-background p-7">
+            <div class="pdf-keep rounded-2xl border border-border bg-background p-7">
               <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
                 <h3 class="text-lg font-bold">주요 기업</h3>
@@ -320,40 +530,44 @@
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>현대자동차</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>현대모비스</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>현대제철</li>
-                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>기아자동차</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>기아(Kia)</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>KT</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>LG유플러스</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>삼성화재</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>두산디지털이노베이션</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>롯데백화점</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>KB증권</li>
               </ul>
             </div>
-            <div class="rounded-2xl border border-border bg-background p-7">
+            <div class="pdf-keep rounded-2xl border border-border bg-background p-7">
               <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
                 <h3 class="text-lg font-bold">공공기관</h3>
               </div>
               <ul class="mt-5 space-y-2.5">
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>한국고용정보교육원</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>한국문화재단 · 한국교통연구원</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>과천도시공사 · 동서발전</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>한국도로공사 · 서울교통공사</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>경기도일자리재단 · 경기인력개발원</li>
-                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>충남평생교육진흥원 (서산/태안/예산/논산/청양)</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>전국 고용센터 (서울/인천/대전/대구/춘천 등)</li>
-                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>여성능력개발센터 (종로/서울북부/용산/인천 등)</li>
-                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>이천시청 · 서울시일자리센터</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>여성센터 1 (서울 종로/북부/용산/강서)</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>여성센터 2 (인천/안산/양양 등)</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>서울시일자리센터 · 이천시청</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>강원특별자치도경제진흥원 (동해시, 홍천군)</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>충남평생교육진흥원 (서산/태안/예산/논산/청양)</li>
               </ul>
             </div>
-            <div class="rounded-2xl border border-border bg-background p-7">
+            <div class="pdf-keep rounded-2xl border border-border bg-background p-7">
               <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
                 <h3 class="text-lg font-bold">대학 · 특성화고</h3>
               </div>
               <ul class="mt-5 space-y-2.5">
-                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>서울과기대 · 삼육대 · 호서대</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>서울과기대 · 삼육대 · 인천대</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>숙명여대 · 단국대 · 한세대</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>덕성여대 · 연성대 · 예원예술대</li>
-                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>충북대 · 충남도립대 · 청운대</li>
+                <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>충북대 · 충남도립대 · 청운대 · 호서대</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>가톨릭관동대 · 경복대 · 경운대</li>
                 <li class="flex items-start gap-2 text-sm text-muted-foreground"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"></span>한국폴리텍대 외 다수 대학·특성화고</li>
               </ul>
@@ -362,36 +576,176 @@
         </div>
       </section>
 
+      <!-- TOOLS -->
+      <section id="tools" class="scroll-mt px-5 py-20 md:py-28">
+        <div class="mx-auto max-w-6xl">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">Career Tools</p>
+          <h2 class="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">직접 개발한 온라인 AI 도구</h2>
+          <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">이론에 머물지 않고, 현장에서 바로 쓰이는 도구를 직접 만들어 코칭의 효과를 높입니다.</p>
+
+          <div class="mt-12 grid gap-5 sm:grid-cols-2">
+            <article class="pdf-keep group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">온라인 AI 도구</span>
+                  <span class="badge-ip rounded-full border px-3 py-1 text-xs font-medium">저작권</span>
+                </div>
+              </div>
+              <p class="mt-6 font-mono text-sm text-primary">2025</p>
+              <h3 class="mt-1 text-lg font-bold">커리어 AI 에이전트, 카다 (CADA)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Powered by Gemini API</p>
+              <a href="https://cada.ai.kr" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary transition-opacity hover:opacity-80">
+                cada.ai.kr
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+            <article class="pdf-keep group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">카드 · 온라인 AI 도구</span>
+                  <span class="badge-ip rounded-full border px-3 py-1 text-xs font-medium">저작권</span>
+                </div>
+              </div>
+              <p class="mt-6 font-mono text-sm text-primary">2025</p>
+              <h3 class="mt-1 text-lg font-bold">다섯손가락 · BIG 5 성격캐릭터 카드</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Big 5 성격 모델을 캐릭터 카드로 풀어내 자기 이해를 쉽고 직관적으로 돕는 도구입니다.</p>
+              <a href="https://yangcoach.liveklass.com/classes/268697" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary transition-opacity hover:opacity-80">
+                yangcoach.liveklass.com
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+            <article class="pdf-keep group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">카드 · 온라인 AI 도구</span>
+                  <span class="badge-ip rounded-full border px-3 py-1 text-xs font-medium">저작권</span>
+                </div>
+              </div>
+              <p class="mt-6 font-mono text-sm text-primary">2021</p>
+              <h3 class="mt-1 text-lg font-bold">커리어스타일 카드 (학토재 刊)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">자신의 일하는 방식과 가치를 발견하도록 설계된 카드형 커리어 코칭 도구입니다.</p>
+              <a href="https://yangcoach.liveklass.com/cu/tp6gzJBA" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary transition-opacity hover:opacity-80">
+                yangcoach.liveklass.com
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+            <article class="pdf-keep group relative flex flex-col rounded-2xl border border-border bg-background p-7 transition-colors hover:border-primary/40">
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  <span class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">온라인 AI 도구</span>
+                  <span class="badge-ip rounded-full border px-3 py-1 text-xs font-medium">저작권·상표권</span>
+                </div>
+              </div>
+              <p class="mt-6 font-mono text-sm text-primary">2023</p>
+              <h3 class="mt-1 text-lg font-bold">커리어넥스트 (Career Next)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">온라인에서 진로 탐색과 리포트 작성 자동화를 지원하는 디지털 커리어 도구입니다.</p>
+              <a href="https://yangcoach.liveklass.com/cu/5zt4zurt" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary transition-opacity hover:opacity-80">
+                yangcoach.liveklass.com
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- CLASS -->
+      <section id="class" class="scroll-mt border-t border-border bg-card/40 px-5 py-20 md:py-28">
+        <div class="mx-auto max-w-6xl">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">Class</p>
+          <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">클래스</h2>
+          <p class="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">by yangcoach</p>
+          <div class="mt-12 grid grid-cols-3 gap-4">
+            <a href="https://yangcoach.liveklass.com/classes/284204" target="_blank" rel="noopener noreferrer" class="tone-media block overflow-hidden rounded-2xl border border-border bg-background"><img src="/images/program/01-cada-ring.png" alt="절대반지라 카다라" class="aspect-[2/3] w-full object-cover" /></a>
+            <a href="https://yangcoach.liveklass.com/classes/268697" target="_blank" rel="noopener noreferrer" class="tone-media block overflow-hidden rounded-2xl border border-border bg-background"><img src="/images/program/03-big5.png" alt="다섯손가락 오! Big 5" class="aspect-[2/3] w-full object-cover" /></a>
+            <a href="https://yangcoach.liveklass.com/classes/176044" target="_blank" rel="noopener noreferrer" class="tone-media block overflow-hidden rounded-2xl border border-border bg-background"><img src="/images/program/02-ai-literacy-live.png" alt="AI 리터러시 Live 클래스" class="aspect-[2/3] w-full object-cover" /></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNS -->
+      <section id="sns" class="scroll-mt px-5 py-20 md:py-28">
+        <div class="mx-auto max-w-6xl">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">SNS</p>
+          <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">Instagram</h2>
+          <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
+            <a href="https://www.instagram.com/yangcoach/" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">@yangcoach</a>
+          </p>
+          <div id="sns-grid" class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5"></div>
+          <div class="mt-10 text-center">
+            <a href="https://www.instagram.com/yangcoach/" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">See more</a>
+          </div>
+        </div>
+      </section>
+
       <!-- CONTACT -->
       <section id="contact" class="scroll-mt px-5 py-20 md:py-28">
         <div class="mx-auto max-w-6xl">
           <div class="overflow-hidden rounded-3xl border border-border bg-card">
-            <div class="grid gap-10 p-8 md:grid-cols-2 md:p-12">
+            <div class="p-8 md:p-12">
               <div>
                 <p class="text-sm font-semibold uppercase tracking-widest text-primary">Contact</p>
                 <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">당신의 다음 챕터,<br />함께 시작해요</h2>
-                <p class="mt-4 text-pretty leading-relaxed text-muted-foreground">커리어 코칭, 강의, 도구 협업 등 어떤 문의든 환영합니다. 편하게 연락 주세요.</p>
+                <p class="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">커리어 코칭, 강의, 도구 협업 등 어떤 문의든 환영합니다. 편하게 연락 주세요.</p>
               </div>
 
-              <div class="grid gap-3 sm:grid-cols-2">
+              <div class="mt-8 grid gap-3 sm:grid-cols-2">
                 <div class="flex items-center gap-3 rounded-2xl border border-border bg-background p-5">
                   <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-                  <div class="min-w-0"><p class="text-xs text-muted-foreground">전화</p><p class="font-medium">070-7135-9707</p></div>
+                  <div><p class="text-xs text-muted-foreground">전화</p><p class="font-medium">070-7135-9707</p></div>
                 </div>
                 <a href="mailto:yangcoach@gmail.com" class="flex items-center gap-3 rounded-2xl border border-border bg-background p-5 transition-colors hover:border-primary/40">
                   <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
-                  <div class="min-w-0"><p class="text-xs text-muted-foreground">이메일</p><p class="break-all text-sm font-medium leading-snug">yangcoach@gmail.com</p></div>
+                  <div><p class="text-xs text-muted-foreground">이메일</p><p class="font-medium">yangcoach@gmail.com</p></div>
                 </a>
                 <div class="flex items-center gap-3 rounded-2xl border border-border bg-background p-5">
                   <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
-                  <div class="min-w-0"><p class="text-xs text-muted-foreground">카카오 ID</p><p class="font-medium">yangcoach</p></div>
+                  <div><p class="text-xs text-muted-foreground">카카오 ID</p><p class="font-medium">yangcoach</p></div>
                 </div>
-                <a href="https://www.career-vitamin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-2xl border border-border bg-background p-5 transition-colors hover:border-primary/40">
-                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-                  <div class="min-w-0"><p class="text-xs text-muted-foreground">웹사이트</p><p class="truncate font-medium">career-vitamin.com</p></div>
+                <a href="https://blog.naver.com/yangcoach5777" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-2xl border border-border bg-background p-5 transition-colors hover:border-primary/40">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg></div>
+                  <div><p class="text-xs text-muted-foreground">블로그</p><p class="font-medium">blog.naver.com/yangcoach5777</p></div>
                 </a>
               </div>
             </div>
+
+            <form id="memo-form" class="border-t border-border px-8 py-8 md:px-12 md:py-10" novalidate>
+              <div class="grid gap-6 lg:grid-cols-[220px_1fr_auto] lg:items-start">
+                <div>
+                  <h3 class="text-lg font-bold">문의 남기기</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">개인정보 수집에 동의하셔야 접수가 완료됩니다.</p>
+                </div>
+
+                <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+                  <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+                  <label class="block">
+                    <span class="sr-only">이름</span>
+                    <input id="memo-name" name="name" type="text" required placeholder="이름" class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/50" />
+                  </label>
+                  <label class="block md:row-span-2">
+                    <span class="sr-only">내용</span>
+                    <textarea id="memo-message" name="message" required rows="4" placeholder="내용" class="h-full min-h-28 w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/50"></textarea>
+                  </label>
+                  <label class="block">
+                    <span class="sr-only">연락처</span>
+                    <input id="memo-contact" name="contact" type="text" required placeholder="연락처" class="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary/50" />
+                  </label>
+                  <label class="flex items-start gap-2 text-sm text-muted-foreground md:col-span-2">
+                    <input id="memo-consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
+                    <span>[필수] 개인정보 수집에 동의합니다.</span>
+                  </label>
+                  <p id="memo-status" class="hidden text-sm md:col-span-2" role="status"></p>
+                </div>
+
+                <button id="memo-submit" type="submit" disabled class="h-full min-h-28 rounded-xl bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground transition-opacity enabled:hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 lg:min-w-28">
+                  등록하기
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
@@ -405,6 +759,8 @@
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.11/dist/html2canvas-pro.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
     <script>
       // Header scroll style
       const header = document.getElementById('site-header');
@@ -419,6 +775,169 @@
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const applyTheme = (dark) => {
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        iconSun.classList.toggle('hidden', !dark);
+        iconMoon.classList.toggle('hidden', dark);
+        themeToggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+        if (themeMeta) themeMeta.setAttribute('content', dark ? '#161618' : '#f4efe6');
+      };
+      applyTheme(document.documentElement.classList.contains('dark'));
+      themeToggle.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      const pngSave = document.getElementById('png-save');
+      const pdfSave = document.getElementById('pdf-save');
+      const preparePdfClone = (doc) => {
+        doc.documentElement.classList.remove('dark');
+        doc.documentElement.style.colorScheme = 'light';
+        const lightVars = {
+          '--c-background': '#f4efe6',
+          '--c-foreground': '#1c1812',
+          '--c-card': '#f4efe6',
+          '--c-muted': '#e4dac6',
+          '--c-muted-foreground': '#6d6458',
+          '--c-border': 'rgba(48, 38, 24, 0.12)',
+          '--c-secondary': '#e8dfd0',
+          '--c-primary': '#9a6b24',
+          '--c-primary-foreground': '#fff8ec',
+          '--c-overlay': 'rgba(244, 239, 230, 0.35)',
+        };
+        Object.keys(lightVars).forEach((key) => {
+          doc.documentElement.style.setProperty(key, lightVars[key]);
+        });
+        doc.querySelectorAll('.hero-ctas').forEach((el) => el.remove());
+        doc.querySelectorAll('.reveal-line__inner').forEach((el) => {
+          el.style.animation = 'none';
+          el.style.transform = 'none';
+        });
+        const top = doc.getElementById('top');
+        if (top) {
+          top.style.paddingTop = '40px';
+          top.querySelectorAll('[aria-hidden="true"]').forEach((el) => el.remove());
+        }
+        const exportPage = doc.querySelector('[data-export-page]');
+        if (exportPage) {
+          exportPage.style.position = 'static';
+          exportPage.style.opacity = '1';
+          exportPage.style.left = 'auto';
+        }
+      };
+      const waitImages = (root) =>
+        Promise.all(
+          Array.from(root.querySelectorAll('img')).map((img) =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise((resolve) => {
+                  img.onload = img.onerror = resolve;
+                })
+          )
+        );
+      const captureNode = async (node) => {
+        if (!window.html2canvas) {
+          throw new Error('캡처 라이브러리를 불러오지 못했습니다.');
+        }
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        await waitImages(node);
+        return window.html2canvas(node, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#f4efe6',
+          windowWidth: 1200,
+          logging: false,
+          onclone: preparePdfClone,
+        });
+      };
+      const captureSections = async (ids) => {
+        const wrap = document.createElement('div');
+        wrap.setAttribute('data-export-page', '');
+        wrap.style.cssText =
+          'position:fixed;left:0;top:0;width:1200px;opacity:0;pointer-events:none;background:#f4efe6;z-index:-1;';
+        ids.forEach((id) => {
+          const node = document.getElementById(id);
+          if (node) wrap.appendChild(node.cloneNode(true));
+        });
+        document.body.appendChild(wrap);
+        try {
+          return await captureNode(wrap);
+        } finally {
+          wrap.remove();
+        }
+      };
+      const saveProfilePng = async () => {
+        const source = document.getElementById('pdf-profile');
+        if (!source) throw new Error('저장할 프로필을 찾지 못했습니다.');
+        const canvas = await captureNode(source);
+        const link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = '프로필_양희성.png';
+        link.click();
+      };
+      const saveProfilePdf = async () => {
+        const jsPDF = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPDF) throw new Error('PDF 라이브러리를 불러오지 못했습니다.');
+        const pages = [
+          await captureSections(['top', 'about']),
+          await captureSections(['career', 'lectures']),
+          await captureSections(['tools']),
+        ];
+        const pdf = new jsPDF({
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait',
+          compress: true,
+        });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        pages.forEach((pageCanvas, index) => {
+          if (index > 0) pdf.addPage();
+          let w = maxW;
+          let h = (pageCanvas.height * w) / pageCanvas.width;
+          if (h > maxH) {
+            h = maxH;
+            w = (pageCanvas.width * h) / pageCanvas.height;
+          }
+          const x = (pageW - w) / 2;
+          const y = margin;
+          pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', x, y, w, h, undefined, 'FAST');
+        });
+        pdf.save('프로필_양희성.pdf');
+      };
+      const bindExport = (button, run) => {
+        button.addEventListener('click', async () => {
+          if (button.disabled) return;
+          const label = button.textContent;
+          button.disabled = true;
+          button.textContent = '저장 중…';
+          try {
+            await run();
+            button.textContent = label;
+            button.disabled = false;
+          } catch (err) {
+            console.error(err);
+            button.textContent = '다시 시도';
+            setTimeout(() => {
+              button.textContent = label;
+              button.disabled = false;
+            }, 1600);
+          }
+        });
+      };
+      bindExport(pngSave, saveProfilePng);
+      bindExport(pdfSave, saveProfilePdf);
 
       // Mobile menu toggle
       const toggle = document.getElementById('menu-toggle');
@@ -442,6 +961,76 @@
       // Footer year
       document.getElementById('footer-copy').textContent =
         '© ' + new Date().getFullYear() + ' Career Vitamin. All rights reserved.';
+
+      // 보여줄 글만 show: true. 숨기려면 false.
+      const SNS_POSTS = [
+        { show: true, href: 'https://www.instagram.com/p/Dd2-3SpgV_Y/', image: '/images/sns/01-jongno.jpg', alt: '종로 출강 · 항공사 면접 코칭' },
+        { show: true, href: 'https://www.instagram.com/p/Dd2-APWAZzl/', image: '/images/sns/02-gangnam-coding.jpg', alt: '강남 출강 · 코딩' },
+        { show: true, href: 'https://www.instagram.com/p/DdoVBv-AVBH/', image: '/images/sns/03-coaching-cada.jpg', alt: '강남 코칭 · 카다 공무원 면접' },
+        { show: true, href: 'https://www.instagram.com/p/Ddl1sukgToX/', image: '/images/sns/04-ansan-lecture.jpg', alt: '안산 강의 · AI 역량강화 · CADA' },
+        { show: false, href: 'https://www.instagram.com/p/DdbJJ6Nhq-V/', image: '/images/sns/05-ai-workshop.jpg', alt: 'AI 실습형 특강' },
+        { show: false, href: 'https://www.instagram.com/p/DdbIScbAft_/', image: '/images/sns/06-jongno-coding.jpg', alt: '종로 출강 · 코딩' },
+        { show: false, href: 'https://www.instagram.com/p/DdLCzLaAXx5/', image: '/images/sns/07-univ-lecture.jpg', alt: '대학 대면 특강' },
+        { show: true, href: 'https://www.instagram.com/p/DdfUxZ2ATS7/', image: '/images/sns/08-yangyang.jpg', alt: '양양 출강 · 파스쿠찌 전망' },
+      ];
+      const snsGrid = document.getElementById('sns-grid');
+      if (snsGrid) {
+        snsGrid.innerHTML = SNS_POSTS.filter((post) => post.show)
+          .map(
+            (post) =>
+              `<a class="sns-card tone-media" href="${post.href}" target="_blank" rel="noopener noreferrer">` +
+              `<img src="${post.image}" alt="${post.alt}" loading="lazy" />` +
+              `</a>`
+          )
+          .join('');
+      }
+
+      // Contact memo → yangcoach@gmail.com
+      const memoForm = document.getElementById('memo-form');
+      const memoConsent = document.getElementById('memo-consent');
+      const memoSubmit = document.getElementById('memo-submit');
+      const memoStatus = document.getElementById('memo-status');
+      memoConsent.addEventListener('change', () => {
+        memoSubmit.disabled = !memoConsent.checked;
+      });
+      memoForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!memoConsent.checked) return;
+        const name = document.getElementById('memo-name').value.trim();
+        const message = document.getElementById('memo-message').value.trim();
+        const contact = document.getElementById('memo-contact').value.trim();
+        if (!name || !message || !contact) {
+          memoStatus.textContent = '이름, 내용, 연락처를 입력해 주세요.';
+          memoStatus.className = 'text-sm text-primary md:col-span-2';
+          return;
+        }
+        memoSubmit.disabled = true;
+        memoStatus.textContent = '보내는 중…';
+        memoStatus.className = 'text-sm text-muted-foreground md:col-span-2';
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/yangcoach@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              name,
+              message,
+              contact,
+              _subject: '[프로필 문의]',
+              _template: 'table',
+              _captcha: 'false',
+            }),
+          });
+          if (!res.ok) throw new Error('send failed');
+          memoForm.reset();
+          memoSubmit.disabled = true;
+          memoStatus.textContent = '접수되었습니다. 확인 후 연락드리겠습니다.';
+          memoStatus.className = 'text-sm text-primary md:col-span-2';
+        } catch (err) {
+          memoSubmit.disabled = !memoConsent.checked;
+          memoStatus.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+          memoStatus.className = 'text-sm text-primary md:col-span-2';
+        }
+      });
     </script>
   </body>
 </html>
