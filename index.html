@@ -389,9 +389,9 @@
             </div>
 
             <dl class="mt-12 grid max-w-md grid-cols-3 gap-6">
-              <div><dt class="text-3xl font-bold text-primary">20Y+</dt><dd class="mt-1 text-xs text-muted-foreground">커리어코칭 경력</dd></div>
-              <div><dt class="text-3xl font-bold text-primary">4</dt><dd class="mt-1 text-xs text-muted-foreground">종 커리어 도구 개발</dd></div>
-              <div><dt class="text-3xl font-bold text-primary">300+</dt><dd class="mt-1 text-xs text-muted-foreground">기관·기업 출강</dd></div>
+              <div><dt class="stat-count text-3xl font-bold tabular-nums text-primary" data-to="20" data-suffix="Y+" data-final="20Y+">0Y+</dt><dd class="mt-1 text-xs text-muted-foreground">커리어코칭 경력</dd></div>
+              <div><dt class="stat-count text-3xl font-bold tabular-nums text-primary" data-to="4" data-suffix="" data-final="4">0</dt><dd class="mt-1 text-xs text-muted-foreground">종 커리어 도구 개발</dd></div>
+              <div><dt class="stat-count text-3xl font-bold tabular-nums text-primary" data-to="300" data-suffix="+" data-final="300+">0+</dt><dd class="mt-1 text-xs text-muted-foreground">기관·기업 출강</dd></div>
             </dl>
           </div>
 
@@ -777,6 +777,30 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
+      const countStats = () => {
+        const nodes = document.querySelectorAll('.stat-count');
+        if (!nodes.length) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const duration = 800;
+        nodes.forEach((el) => {
+          const target = Number(el.dataset.to);
+          const suffix = el.dataset.suffix || '';
+          const finalText = el.dataset.final || el.textContent;
+          if (!Number.isFinite(target)) return;
+          const start = performance.now();
+          const step = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+            else el.textContent = finalText;
+          };
+          el.textContent = '0' + suffix;
+          requestAnimationFrame(step);
+        });
+      };
+      countStats();
+
       const themeToggle = document.getElementById('theme-toggle');
       const iconSun = document.getElementById('icon-sun');
       const iconMoon = document.getElementById('icon-moon');
@@ -819,6 +843,9 @@
         doc.querySelectorAll('.reveal-line__inner').forEach((el) => {
           el.style.animation = 'none';
           el.style.transform = 'none';
+        });
+        doc.querySelectorAll('.stat-count').forEach((el) => {
+          if (el.dataset.final) el.textContent = el.dataset.final;
         });
         const top = doc.getElementById('top');
         if (top) {
